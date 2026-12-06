@@ -51,6 +51,10 @@ ALLOWED = {
     "the unlicense (unlicense)",
     "unlicense",
     "zlib",
+    # PyTorch declares an SPDX expression joined with AND, so every part must be on this list. These two are
+    # its parts that were not: the LLVM exception only widens Apache-2.0, and BSL-1.0 is permissive.
+    "apache-2.0 with llvm-exception",
+    "bsl-1.0",
     # Zero-obligation public-domain dedications, fine to consume as
     # dependencies (numpy's SPDX expression includes CC0 for vendored parts).
     "cc0-1.0",

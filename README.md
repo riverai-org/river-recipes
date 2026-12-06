@@ -23,6 +23,7 @@ Each example is self-contained â€” data preparation, training, and evaluation â€
 | Example | Description |
 | ------- | ----------- |
 | [text-to-sql](recipes/text-to-sql/) | Multi-turn text-to-SQL with reinforcement learning: the model explores a SQLite database with a SQL tool, then commits one query. Trains on BIRD-Platinum and evaluates on Arcwise-Plat-SQL. |
+| [decision-model](recipes/decision-model/) | One-token decisions with supervised LoRA: the model answers a typed question about a text (pick an option, yes or no, or a level on a scale) with a single token. Trains on a mix built from five public datasets and compares the adapter with its base model. |
 
 ## Contributing
 
