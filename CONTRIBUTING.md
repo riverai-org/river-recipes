@@ -64,6 +64,8 @@ anything on GitHub.
 
 ## Pull requests
 
+- Put a new example in its own directory under `recipes/`. CI treats every
+  directory there that has a `pyproject.toml` as an example.
 - Keep examples self-contained: data preparation, training, evaluation, and
   a README that runs end to end with only a River API key.
 - CI must be green — including the guard workflow — before review.
