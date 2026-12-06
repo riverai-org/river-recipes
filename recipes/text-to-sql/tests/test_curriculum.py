@@ -105,7 +105,7 @@ class Model:
         self.step += 1
         return river.OptimStepResult({"step": self.step})
 
-    async def save_weights(self, name, *, mode):
+    async def save_weights(self, name, *, mode, **kwargs):
         self.calls.append(("save", name, self.step, mode))
         return river.Checkpoint(f"river://fake/{name}", self.step, mode)
 

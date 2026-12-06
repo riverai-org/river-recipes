@@ -4,7 +4,7 @@
 # Design constraints:
 # - Hermetic: no secrets, no API keys, no network beyond package installs.
 #   Fork PRs run everything safely because there is nothing to exfiltrate.
-# - Example discovery is dynamic: any top-level directory with a
+# - Example discovery is dynamic: any directory under recipes/ with a
 #   pyproject.toml is an example. With none present, jobs pass with a notice.
 name: ci
 
@@ -45,20 +45,23 @@ jobs:
           set -euo pipefail
           pip install --quiet pip-licenses==5.5.5
           found=0
-          for project in */pyproject.toml; do
+          for project in recipes/*/pyproject.toml; do
             [ -e "$project" ] || continue
             found=1
             dir=$(dirname "$project")
+            # Absolute paths, so the virtualenvs resolve from inside the example too.
+            venv="$PWD/.ci-venv-$(basename "$dir")"
+            full_venv="$PWD/.ci-venv-full-$(basename "$dir")"
             echo "::group::$dir"
             # --upgrade-deps: pip-audit audits the whole venv, including the pip that `venv` bundles, which can be
             # older than the latest fixes regardless of the example.
-            python -m venv --upgrade-deps ".ci-venv-$dir"
-            ".ci-venv-$dir/bin/pip" install --quiet -e "./$dir"
+            python -m venv --upgrade-deps "$venv"
+            "$venv/bin/pip" install --quiet -e "./$dir"
 
             if [ -d "$dir/tests" ]; then
               # Run from inside the example, exactly as a developer would.
               # `-t` would require tests/ to be an importable package.
-              ( cd "$dir" && "../.ci-venv-$dir/bin/python" -m unittest discover -s tests )
+              ( cd "$dir" && "$venv/bin/python" -m unittest discover -s tests )
             else
               echo "$dir has no tests/ directory" >&2
               exit 1
@@ -69,19 +72,19 @@ jobs:
             # audit tool is installed into the venv, so only real
             # dependencies are judged.
             python scripts/check_dependency_licenses.py \
-              --python ".ci-venv-$dir/bin/python"
+              --python "$venv/bin/python"
 
             # Known-vulnerability audit of the example's resolved
             # dependencies (pip-audit audits the environment it runs in).
-            ".ci-venv-$dir/bin/pip" install --quiet pip-audit==2.10.1
-            ".ci-venv-$dir/bin/pip-audit" --skip-editable
+            "$venv/bin/pip" install --quiet pip-audit==2.10.1
+            "$venv/bin/pip-audit" --skip-editable
 
             # The full suite, with the example's `test` extra: tests that
             # need optional packages skip in the minimal install above. A venv
             # of its own keeps test-only packages out of the license audit.
-            python -m venv --upgrade-deps ".ci-venv-full-$dir"
-            ".ci-venv-full-$dir/bin/pip" install --quiet -e "./$dir[test]"
-            ( cd "$dir" && "../.ci-venv-full-$dir/bin/python" -m unittest discover -s tests )
+            python -m venv --upgrade-deps "$full_venv"
+            "$full_venv/bin/pip" install --quiet -e "./$dir[test]"
+            ( cd "$dir" && "$full_venv/bin/python" -m unittest discover -s tests )
             echo "::endgroup::"
           done
           if [ "$found" -eq 0 ]; then
@@ -96,12 +99,12 @@ jobs:
         run: |
           set -euo pipefail
           found=0
-          for dockerfile in */Dockerfile; do
+          for dockerfile in recipes/*/Dockerfile; do
             [ -e "$dockerfile" ] || continue
             found=1
             dir=$(dirname "$dockerfile")
             echo "::group::$dir"
-            docker build -t "ci-$dir" "$dir"
+            docker build -t "ci-$(basename "$dir")" "$dir"
             echo "::endgroup::"
           done
           if [ "$found" -eq 0 ]; then

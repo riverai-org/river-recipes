@@ -18,11 +18,11 @@ export RIVER_API_KEY="rv_..."   # create a key in the console
 
 ## Examples
 
-Each example is self-contained — data preparation, training, and evaluation — and runs end to end with your own API key.
+Each example is self-contained — data preparation, training, and evaluation — and runs end to end with your own API key. Examples live under [`recipes/`](recipes/), one directory each.
 
 | Example | Description |
 | ------- | ----------- |
-| [text-to-sql](text-to-sql/) | Multi-turn text-to-SQL with reinforcement learning: the model explores a SQLite database with a SQL tool, then commits one query. Trains on BIRD-Platinum and evaluates on Arcwise-Plat-SQL. |
+| [text-to-sql](recipes/text-to-sql/) | Multi-turn text-to-SQL with reinforcement learning: the model explores a SQLite database with a SQL tool, then commits one query. Trains on BIRD-Platinum and evaluates on Arcwise-Plat-SQL. |
 
 ## Contributing
 
