@@ -12,6 +12,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 from unittest import mock
+from urllib.parse import urlsplit
 
 from decision_model_recipe import mix as mix_module
 from decision_model_recipe.data_setup import PinMismatch, setup_data, verify
@@ -125,7 +126,7 @@ class LockTest(unittest.TestCase):
                     self.assertTrue(entry[key].strip(), key)
                 self.assertTrue(entry["files"] and entry["license_evidence"])
                 for file in entry["files"]:
-                    self.assertTrue(file["url"].startswith("https://"))
+                    self.assertEqual(urlsplit(file["url"]).scheme, "https")
                     self.assertRegex(file["sha256"], r"^[0-9a-f]{64}$")
                     self.assertGreater(file["bytes"], 0)
                 for evidence in entry["license_evidence"]:
@@ -135,7 +136,8 @@ class LockTest(unittest.TestCase):
     def test_urls_that_can_be_pinned_to_a_commit_are(self):
         for entry in load_lock()["sources"]:
             for file in entry["files"]:
-                if "githubusercontent.com" in file["url"] or "huggingface.co" in file["url"]:
+                host = urlsplit(file["url"]).hostname or ""
+                if host == "huggingface.co" or host.endswith(".githubusercontent.com"):
                     self.assertRegex(file["url"], r"/[0-9a-f]{40}/", file["url"])
 
     def test_every_source_is_under_an_attribution_only_licence(self):
