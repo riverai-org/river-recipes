@@ -1,0 +1,21 @@
+# Qwen3.6-35B-A3B. Settings not listed here use the defaults in decision_model_recipe/config.py.
+
+[model]
+name = "Qwen/Qwen3.6-35B-A3B-FP8"
+tokenizer = "Qwen/Qwen3.6-35B-A3B"
+tokenizer_revision = "995ad96eacd98c81ed38be0c5b274b04031597b0"  # a public Hugging Face commit (gitleaks:allow)
+
+[lora]
+rank = 32
+train_attn = true
+train_mlp = true
+train_unembed = false
+
+[training]
+learning_rate = 5e-5
+
+[objective]
+# "vocabulary" trains the answer token over the whole vocabulary, for a model read by generating one token.
+# "options" trains the choice among the question's options only. The README's Objective section compares them.
+normalise_over = "vocabulary"
+label_smoothing = 0.1

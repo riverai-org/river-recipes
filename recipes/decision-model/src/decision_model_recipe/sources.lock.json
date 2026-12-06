@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "retrieved": "2026-12-03",
+  "note": "Every file a build may read, pinned by URL and SHA-256, with the publisher's own licence terms for it. `python -m decision_model_recipe setup data` downloads and verifies these files; none of them is redistributed with the package. DATA_LICENSES.md explains each entry and lists what was left out.",
+  "sources": [
+    {
+      "name": "banking77",
+      "license": "CC-BY-4.0",
+      "publisher": "PolyAI",
+      "title": "BANKING77",
+      "split": "banking_data/train.csv only; test.csv is not downloaded",
+      "files": [
+        {
+          "path": "train.csv",
+          "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv",
+          "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+          "bytes": 839073
+        }
+      ],
+      "license_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/LICENSE",
+          "sha256": "7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661",
+          "states": "Creative Commons Attribution 4.0 International legal code, the only licence file in the repository."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/README.md",
+          "sha256": "7b9ce9069931cc2de89dce8c7ffb53d07806cf413601ccf133b9af5227b3a373",
+          "states": "'The datasets shared on this repository are licensed under the license found in the LICENSE file.' It describes the banking data as 'online banking queries annotated with their corresponding intents'."
+        },
+        {
+          "url": "https://aclanthology.org/2020.nlp4convai-1.5.pdf",
+          "sha256": "31b55663ffe0116719631bf73f58630d16535ada95bf727590d784d774910e3c",
+          "states": "The paper that introduces the dataset (Casanueva et al., 2020, section 3): 'The new BANKING77 dataset comprises 13,083 customer service queries labeled with 77 intents.'"
+        },
+        {
+          "url": "https://huggingface.co/datasets/PolyAI/banking77/raw/1846984189f2bc0ac51c6fc3a600fa9e1714e0c6/README.md",
+          "sha256": "f3786a5327fd6533c7c0ff3ff654e20ee3d1261d2fa41667381f59a2e42364e1",
+          "states": "The dataset card of the repository in the publisher's verified Hugging Face organisation: 'Creative Commons Attribution 4.0 International'. Community contributors and Hugging Face maintainers wrote the card, so it corroborates and is not the publisher's own statement."
+        }
+      ],
+      "upstream": "None is named. The publisher calls the data online banking queries, and its paper calls them customer service queries.",
+      "attribution": "BANKING77 by PolyAI (Casanueva et al., 2020, Efficient Intent Detection with Dual Sentence Encoders), CC BY 4.0.",
+      "homepage": "https://github.com/PolyAI-LDN/task-specific-datasets",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "notice_file": null,
+      "changes": "The options are the dataset's own intent labels, and the row's label is the answer."
+    },
+    {
+      "name": "clinc150",
+      "license": "CC-BY-3.0",
+      "publisher": "Clinc",
+      "title": "CLINC150 (An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction)",
+      "split": "the train and oos_train lists of data/data_full.json. The same file holds the val and test lists: it is downloaded and parsed whole, and only the two training lists are emitted",
+      "files": [
+        {
+          "path": "data_full.json",
+          "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+          "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+          "bytes": 2495390
+        }
+      ],
+      "license_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/LICENSE",
+          "sha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+          "states": "Creative Commons Attribution 3.0 Unported legal code, the only licence file in the dataset's repository."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/README.md",
+          "sha256": "8a8df26c4de3d25b6c4cff385ca23602c30e4e56828b015206cbc202f6db363a",
+          "states": "'We used crowdsourcing to generate the dataset. We asked crowd workers to either paraphrase \"seed\" phrases, or respond to scenarios'. The README does not name the licence; the LICENSE file does."
+        }
+      ],
+      "upstream": "None. The repository README says crowd workers wrote the queries for the publisher, by paraphrasing seed phrases or responding to scenarios.",
+      "attribution": "CLINC150 by Clinc (Larson et al., 2019, An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction), CC BY 3.0.",
+      "homepage": "https://github.com/clinc/oos-eval",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "notice_file": null,
+      "changes": "The options are the dataset's own intent labels, and the row's label is the answer."
+    },
+    {
+      "name": "gsm8k",
+      "license": "MIT",
+      "publisher": "OpenAI",
+      "title": "GSM8K (grade-school-math)",
+      "split": "grade_school_math/data/train.jsonl only; test.jsonl is not downloaded",
+      "files": [
+        {
+          "path": "train.jsonl",
+          "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl",
+          "sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+          "bytes": 4166206
+        }
+      ],
+      "license_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE",
+          "sha256": "86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b",
+          "states": "MIT License, Copyright (c) 2021 OpenAI. It is the only licence file in the repository, which holds the data files beside the code."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/README.md",
+          "sha256": "27e1676d572f2289210170ff6dbb8c2ef7d9f6950c0f08c978ea8ee6b39dca29",
+          "states": "'GSM8K consists of 8.5K high quality grade school math problems created by human problem writers.' The README does not name the licence; the LICENSE file does."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2110.14168",
+          "sha256": "a52417d8fcd006de882e3b404850e2cc4246815828897c18c6ce6c7a448985a4",
+          "states": "The paper (Cobbe et al., 2021, appendix A): the problems and solutions were written by freelance contractors hired on Upwork and then through Surge AI. The contractors were given seed questions generated by a GPT-3 model, and could use them directly, change them, or write their own."
+        },
+        {
+          "url": "https://huggingface.co/datasets/openai/gsm8k/raw/740312add88f781978c0658806c59bc2815b9866/README.md",
+          "sha256": "a17e882503578c9e324560630e31017617714ee025c87cf4fea6fd916895f3c1",
+          "states": "The dataset card of the repository in the publisher's verified Hugging Face organisation: 'The GSM8K dataset is licensed under the MIT License.' Community contributors and Hugging Face maintainers wrote the card, so it corroborates and is not the publisher's own statement."
+        }
+      ],
+      "upstream": "Nothing by another party. Contractors wrote the problems and their solutions for the publisher, some of them from seed questions that the publisher's own model generated.",
+      "attribution": "GSM8K, Copyright (c) 2021 OpenAI (Cobbe et al., 2021, Training Verifiers to Solve Math Word Problems), MIT License.",
+      "homepage": "https://github.com/openai/grade-school-math",
+      "license_url": "https://opensource.org/license/mit",
+      "notice_file": "gsm8k-LICENSE.txt",
+      "changes": "The worked solution is left out. Its final number is kept as the answer, in one spelling, and the four wrong options are the final numbers of other training problems."
+    },
+    {
+      "name": "massive",
+      "license": "CC-BY-4.0",
+      "publisher": "Amazon",
+      "title": "MASSIVE 1.1",
+      "split": "rows whose partition field is train. Each locale file also holds dev and test rows: the archive is downloaded whole and only train rows are emitted. The mix reads twelve locale files; the held-out-languages file, which no run trains on, reads the other forty",
+      "files": [
+        {
+          "path": "amazon-massive-dataset-1.1.tar.gz",
+          "url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
+          "sha256": "4cba5faa11c71437928e17cb1b9b3d8b8e727e7ea363a3a9a8045e19c0491577",
+          "bytes": 40251390
+        }
+      ],
+      "license_evidence": [
+        {
+          "url": "the file 1.1/LICENSE inside the pinned archive",
+          "sha256": "c2e6ea015269147de02117ebdd91f30ef09831251f5345fa8365273b1db1d435",
+          "states": "'Copyright Amazon.com Inc. or its affiliates', followed by the Creative Commons Attribution 4.0 International legal code."
+        },
+        {
+          "url": "the file 1.1/NOTICE.md inside the pinned archive",
+          "sha256": "b90534ccd20c6f0e1e5239567af0d150496339542b75a15bfbc3e1e737593ddb",
+          "states": "'MASSIVE was created by translating and localizing the English text data from SLURP into 50 languages. Additionally, some of the text data from SLURP is included as part of MASSIVE. SLURP is licensed under CC BY 4.0.'"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/alexa/massive/f966f21846043aabef9b0f974fa7970027f43738/NOTICE.md",
+          "sha256": "db1466b051afd1d9ad34b7bd6346a1857f568a0c5f6534168813b4ad3c26013e",
+          "states": "'The MASSIVE dataset is licensed under CC BY 4.0, Copyright Amazon.com Inc. or its affiliates.' It was made by localizing and translating English text from SLURP, whose text is CC BY 4.0."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/alexa/massive/f966f21846043aabef9b0f974fa7970027f43738/LICENSE.txt",
+          "sha256": "a601496ab5359ce7ea3dacbb0652f07d7f5700081cb47e2da3fc3d1bff6393d7",
+          "states": "The repository's licence file covers its code under Apache-2.0 and says of the data: 'Copyright and license details for the data and modified code can be found in NOTICE.md.'"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/alexa/massive/f966f21846043aabef9b0f974fa7970027f43738/README.md",
+          "sha256": "431e25247129a2ae3dc50ffe4dbb2ed01e30b632b9326511795ebee32cbb068b",
+          "states": "The publisher's README names the pinned download URL: 'MASSIVE 1.1 ... can be downloaded here.' It asks users to cite the MASSIVE paper and the SLURP paper."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/pswietojanski/slurp/8eb16545762be97ace75334109d73824217311f1/LICENSE.txt",
+          "sha256": "97547dd6236684935697b26629fb6e70b3be4ed535c2d85fdc053a6389192849",
+          "states": "'Textual part of this dataset is released under Creative Commons Attribution 4.0 International (CC BY 4.0) license.' Its audio is CC BY-NC 4.0; MASSIVE and this recipe use no audio."
+        },
+        {
+          "url": "https://aclanthology.org/2020.emnlp-main.588.pdf",
+          "sha256": "37a15338075ef0dca0cbb5e1252f2c9d11678b4e90da2466c6fca24bdd3ddae1",
+          "states": "The SLURP paper (Bastianelli et al., 2020, section 3.1): the text was written by Mechanical Turk workers answering the authors' prompts, and was first released as the NLU benchmark of Liu et al. (2019)."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/README.md",
+          "sha256": "e86a7485ae63b0288166e0f26facdf74b491e951dca2c468b74014cb91552f1d",
+          "states": "That benchmark's repository: 'All data are released under the Creative Commons Attribution 4.0 International License (CC BY 4.0).'"
+        }
+      ],
+      "upstream": "SLURP. The publisher's notices say MASSIVE translates and localizes SLURP's English text and includes some of it. SLURP's text is CC BY 4.0. It was written by crowd workers for SLURP's authors and first released as NLU-Evaluation-Data, also CC BY 4.0.",
+      "attribution": "MASSIVE, Copyright Amazon.com Inc. or its affiliates (FitzGerald et al., 2022), CC BY 4.0, built on SLURP text (Bastianelli et al., 2020, https://github.com/pswietojanski/slurp), CC BY 4.0.",
+      "homepage": "https://github.com/alexa/massive",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "notice_file": null,
+      "changes": "The options are the dataset's own intent labels, and the row's label is the answer."
+    },
+    {
+      "name": "hans",
+      "license": "MIT",
+      "publisher": "R. Thomas McCoy",
+      "title": "HANS",
+      "split": "heuristics_train_set.txt only; heuristics_evaluation_set is not downloaded",
+      "files": [
+        {
+          "path": "heuristics_train_set.txt",
+          "url": "https://raw.githubusercontent.com/tommccoy1/hans/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/heuristics_train_set.txt",
+          "sha256": "49245bd5fdb0b185dcbfbf48f0f16513c62ad5bc9fad0b8800dc48d6818ee5cf",
+          "bytes": 15485296
+        }
+      ],
+      "license_evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/tommccoy1/hans/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/LICENSE.md",
+          "sha256": "ece363d4ea0a01bc3dbe0b7fba5ff6c8d81d5866fea8948a1f353642cdb750fa",
+          "states": "MIT License, Copyright (c) 2019 R. Thomas McCoy."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/tommccoy1/hans/7299f6f657089ce06a0f98e7e81f8d0f5b7741ce/README.md",
+          "sha256": "1aab4b5af4bdbe77f9fed62ab26e0e14b43e764e77884a5ead27521cc87bcc75",
+          "states": "'This repository is licensed under an MIT License.' The pinned training file is in that repository. The README describes each example as generated from a template."
+        }
+      ],
+      "upstream": "None. The repository README describes each pair as generated from one of the authors' templates.",
+      "attribution": "HANS, Copyright (c) 2019 R. Thomas McCoy (McCoy, Pavlick and Linzen, 2019, Right for the Wrong Reasons), MIT License.",
+      "homepage": "https://github.com/tommccoy1/hans",
+      "license_url": "https://opensource.org/license/mit",
+      "notice_file": "hans-LICENSE.txt",
+      "changes": "The premise and the hypothesis are joined into one state, and the label becomes yes or no."
+    }
+  ]
+}

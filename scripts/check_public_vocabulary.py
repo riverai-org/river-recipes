@@ -59,6 +59,15 @@ ALLOWED_HOST_SUFFIXES = {
     "apache.org",
     "opensource.org",
     "creativecommons.org",  # licence links (text-to-sql names VeriEQL's CC BY-NC-SA licence)
+    "download.pytorch.org",  # PyTorch's CPU package index (decision-model, CI)
+    "amazon-massive-nlu-dataset.s3.amazonaws.com",  # the MASSIVE dataset's own download host (decision-model)
+    "aclanthology.org",  # papers cited by decision-model's data licence review
+    "arxiv.org",  # the same
+}
+
+# Names allowed as an exact match only, so their subdomains stay blocked.
+ALLOWED_HOST_NAMES = {
+    "amazon.com",  # "Copyright Amazon.com Inc. or its affiliates", the MASSIVE dataset's attribution line
 }
 
 # Hostname-shaped tokens are only interesting when they end in a TLD that real
@@ -120,6 +129,8 @@ def redact(value: str) -> str:
 
 def is_allowed_host(host: str) -> bool:
     host = host.lower().rstrip(".")
+    if host in ALLOWED_HOST_NAMES:
+        return True
     return any(
         host == allowed or host.endswith("." + allowed)
         for allowed in ALLOWED_HOST_SUFFIXES
