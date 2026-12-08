@@ -267,20 +267,22 @@ class CommandLineTest(unittest.TestCase):
                 self.assertEqual(main(["smoke", "--recipe", preset, "--steps", "2"]), 0)
         self.assertEqual(main(["plan", "--recipe", "qwen3.8-27b"]), 0)
 
-    def test_every_command_the_readme_shows_is_one_the_parser_accepts(self):
-        readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
-        commands = [
-            line.split("python -m decision_model_recipe", 1)[1].split(" #")[0]
-            for block in re.findall(r"```bash\n(.*?)\n```", readme, re.DOTALL)
-            for line in block.replace("\\\n", " ").splitlines()
-            if "python -m decision_model_recipe" in line
-        ]
-        self.assertGreater(len(commands), 8)
-        for command in commands:
-            with self.subTest(command=command):
-                arguments = build_parser().parse_args(shlex.split(command))
-                if hasattr(arguments, "recipe"):
-                    config.load(arguments.recipe, arguments.overrides)  # the preset and every --set are real
+    def test_every_command_the_readme_and_the_guide_show_is_one_the_parser_accepts(self):
+        root = Path(__file__).resolve().parents[1]
+        for name, at_least in (("README.md", 7), ("GUIDE.md", 8)):
+            text = (root / name).read_text(encoding="utf-8")
+            commands = [
+                line.split("python -m decision_model_recipe", 1)[1].split(" #")[0]
+                for block in re.findall(r"```bash\n(.*?)\n```", text, re.DOTALL)
+                for line in block.replace("\\\n", " ").splitlines()
+                if "python -m decision_model_recipe" in line
+            ]
+            self.assertGreaterEqual(len(commands), at_least, name)
+            for command in commands:
+                with self.subTest(document=name, command=command):
+                    arguments = build_parser().parse_args(shlex.split(command))
+                    if hasattr(arguments, "overrides"):
+                        config.load(arguments.recipe, arguments.overrides)  # the preset and every --set are real
 
 
 if __name__ == "__main__":

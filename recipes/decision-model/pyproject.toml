@@ -26,7 +26,7 @@ packages = ["src/decision_model_recipe"]  # the presets and the source lock ship
 
 [tool.hatch.build.targets.sdist]
 # An allowlist: nothing outside these paths is published.
-only-include = ["src", "tests", "README.md", "DATA_LICENSES.md", "NOTICE.md", "LICENSE", "Dockerfile", ".dockerignore", "pyproject.toml"]
+only-include = ["src", "tests", "assets", "results", "README.md", "GUIDE.md", "EVALUATION.md", "DATA_LICENSES.md", "NOTICE.md", "LICENSE", "Dockerfile", ".dockerignore", "pyproject.toml"]
 exclude = ["**/__pycache__", "**/*.pyc"]
 
 [tool.pytest.ini_options]
