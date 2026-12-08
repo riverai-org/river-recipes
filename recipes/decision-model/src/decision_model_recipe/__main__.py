@@ -6,6 +6,7 @@ build-mix      recast the verified source files into a training mix
 smoke          run the recipe end to end on the local toy model and generated fixtures; needs no key and no data
 train          train on River
 evaluate       evaluate the base model, or the adapter a run saved, on the mix's held-out records
+report         write evaluations as tables, as one file of every number, and as the chart README.md shows
 decide         ask the base model, or an adapter a run saved, one question
 """
 
@@ -21,6 +22,9 @@ import time
 from pathlib import Path
 
 from decision_model_recipe import config
+
+README_CHART = "assets/results.svg"  # where README.md expects the chart ``report --figure`` draws
+PUBLISHED_CHART = "assets/published-model.svg"  # and the chart ``report --published FILE --figure`` draws
 
 # gRPC statuses that mean the request itself is wrong; the same request will fail the same way again.
 PERMANENT_STATUS = frozenset(
@@ -71,7 +75,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="decision_model_recipe")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    _recipe_args(commands.add_parser("plan", help="print the resolved recipe"))
+    plan = commands.add_parser("plan", help="print the resolved recipe")
+    _recipe_args(plan)
+    plan.add_argument("--diagram", type=Path, default=None, help="also draw how the recipe works, as SVG")
+    plan.add_argument("--data-mix", type=Path, default=None, help="also draw what the public mix holds, as SVG")
 
     setup = commands.add_parser("setup", help="download the recipe's inputs")
     data = setup.add_subparsers(dest="target", required=True).add_parser(
@@ -141,6 +148,34 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument(
         "--against", type=Path, default=None, help="an earlier evaluation of the same records to compare this one with"
     )
+
+    report = commands.add_parser(
+        "report", help="evaluations as Markdown tables, one file of every number, and a chart; contacts nothing"
+    )
+    report.add_argument("--recipe", default=None, help="the preset the evaluations read; needed with --reading")
+    report.add_argument(
+        "--reading", nargs=3, action="append", default=[], metavar=("NAME", "BEFORE", "AFTER"),
+        help="two evaluate --out files of the same records, the earlier first; NAME is dev, held_out_languages "
+        "or a name of your own; repeatable",
+    )  # fmt: skip
+    report.add_argument(
+        "--compared", nargs=2, default=["base model", "adapter"], metavar=("FIRST", "SECOND"),
+        help="what the two evaluations of a reading are",
+    )  # fmt: skip
+    report.add_argument("--run-name", default=None, help="add what this run's directory records about its training")
+    report.add_argument("--save", type=Path, default=None, help="also write every number as one JSON file")
+    report.add_argument(
+        "--results", type=Path, action="append", default=[], metavar="FILE",
+        help="read a file written with --save, not evaluations; repeat it to set runs side by side",
+    )  # fmt: skip
+    report.add_argument("--figure", type=Path, default=None, help="also draw the chart, as SVG")
+    report.add_argument("--readme", action="store_true", help="print the lines README.md shows, not the tables")
+    report.add_argument("--objectives", action="store_true", help="print the lines GUIDE.md shows about two objectives")
+    report.add_argument(
+        "--published", type=Path, default=None, metavar="FILE",
+        help="the published model's results file: print the lines README.md shows about it",
+    )  # fmt: skip
+    report.add_argument("--document", action="store_true", help="with --published: print EVALUATION.md instead")
 
     decide = commands.add_parser("decide", help="ask the base model, or an adapter a run saved, one question")
     _recipe_args(decide)
@@ -345,6 +380,38 @@ def _evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _report(args: argparse.Namespace) -> int:
+    from decision_model_recipe import figures, published, report
+
+    if args.published:
+        results = published.load(args.published)
+        text = published.document(results, PUBLISHED_CHART) if args.document else published.readme_block(results, PUBLISHED_CHART) + "\n"  # fmt: skip
+        sys.stdout.write(text)
+        if args.figure:
+            args.figure.write_text(figures.published_chart(results), encoding="utf-8")
+        return 0
+    if bool(args.reading) == bool(args.results):
+        raise SystemExit("report needs --reading (with --recipe), --results or --published")
+    if args.results:
+        documents = [report.load(path) for path in args.results]
+    else:
+        if not args.recipe:
+            raise SystemExit("report --reading needs --recipe")
+        readings = {name: (Path(before), Path(after)) for name, before, after in args.reading}
+        run_dir = config.output_dir() / args.run_name if args.run_name else None
+        documents = [report.collect(args.recipe, readings, compared=tuple(args.compared), run_dir=run_dir)]
+        if args.save:
+            args.save.write_text(json.dumps(documents[0], indent=1) + "\n", encoding="utf-8")
+    if args.objectives:
+        text = report.objective_block(documents[0]) + "\n"
+    else:
+        text = report.readme_block(documents, README_CHART) + "\n" if args.readme else report.tables(documents)
+    sys.stdout.write(text)
+    if args.figure:
+        args.figure.write_text(figures.results_chart(documents), encoding="utf-8")
+    return 0
+
+
 def _decide(args: argparse.Namespace) -> int:
     from decision_model_recipe.decide import decide
     from decision_model_recipe.schema import MAX_OPTIONS, choice, noul, score
@@ -371,7 +438,16 @@ def _decide(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "plan":
-        print(json.dumps(config.load(args.recipe, args.overrides).as_dict(), indent=2))
+        recipe = config.load(args.recipe, args.overrides)
+        print(json.dumps(recipe.as_dict(), indent=2))
+        if args.diagram or args.data_mix:
+            from decision_model_recipe import figures
+            from decision_model_recipe.sources import registry
+
+            if args.diagram:
+                args.diagram.write_text(figures.pipeline(recipe, registry()), encoding="utf-8")
+            if args.data_mix:
+                args.data_mix.write_text(figures.data_mix(registry()), encoding="utf-8")
         return 0
     if args.command == "setup":
         from decision_model_recipe.data_setup import setup_data
@@ -394,7 +470,8 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(json.dumps({key: value for key, value in manifest.items() if key != "sources"}, indent=2))
         return 0
-    return {"smoke": _smoke, "train": _train, "evaluate": _evaluate, "decide": _decide}[args.command](args)
+    commands = {"smoke": _smoke, "train": _train, "evaluate": _evaluate, "report": _report, "decide": _decide}
+    return commands[args.command](args)
 
 
 if __name__ == "__main__":

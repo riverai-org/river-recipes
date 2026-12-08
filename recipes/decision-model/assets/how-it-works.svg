@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 322" width="890" height="322" role="img" aria-labelledby="title desc">
+<title id="title">How a record becomes a decision</title>
+<desc id="desc">Rows of 5 public datasets are recast into 22,000 train and 2,000 dev records, each a state and a typed question. A question is rendered as a prompt whose options carry single-token codes, and the answer is the one token after the prompt. Training takes the cross-entropy of that token over the whole vocabulary, 96 records to an optimizer step, on a rank-32 LoRA adapter. Evaluation reads the dev records and 800 requests in languages the mix does not train on, and compares the base model with the adapter. Stages: Sources, Mix, Prompt, Readout, Loss, Step, Dev records, Other languages, Compare.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .small { font-size: 11px; } .label { font-size: 12px; } .name { font-size: 13px; font-weight: 600; }
+  .muted { fill: #59636e; }
+  .value { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  .card { fill: #ffffff; stroke: #d1d9e0; } .box { fill: #f6f8fa; stroke: #d1d9e0; }
+  .line { stroke: #59636e; fill: none; } .grid { stroke: #d1d9e0; } .head { fill: #59636e; }
+  .before { fill: #8c959f; } .after { fill: #2f81f7; }
+  .ahead { fill: #0969da; } .behind { fill: #cf222e; } .level { fill: #59636e; }
+  .to-ahead { stroke: #0969da; } .to-behind { stroke: #cf222e; } .to-level { stroke: #59636e; }
+  .base { fill: #ffffff; stroke: #59636e; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f6fc; } .muted { fill: #9198a1; } .value { stroke: #0d1117; }
+    .card { fill: #0d1117; stroke: #3d444d; } .box { fill: #151b23; stroke: #3d444d; }
+    .line { stroke: #9198a1; } .grid { stroke: #3d444d; } .head { fill: #9198a1; }
+    .ahead { fill: #58a6ff; } .behind { fill: #f85149; } .level { fill: #9198a1; }
+    .to-ahead { stroke: #58a6ff; } .to-behind { stroke: #f85149; } .to-level { stroke: #9198a1; }
+    .base { fill: #0d1117; stroke: #9198a1; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="889" height="321" rx="8"/>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+<rect class="box" x="12" y="18" width="200" height="74" rx="6"/>
+<text x="24" y="39" class="name" text-anchor="start">Sources</text>
+<text x="24" y="57" class="label muted" text-anchor="start">5 public datasets, every</text>
+<text x="24" y="72" class="label muted" text-anchor="start">file pinned by SHA-256</text>
+<rect class="box" x="234" y="18" width="200" height="74" rx="6"/>
+<text x="246" y="39" class="name" text-anchor="start">Mix</text>
+<text x="246" y="57" class="label muted" text-anchor="start">22,000 train, 2,000 dev records</text>
+<text x="246" y="72" class="label muted" text-anchor="start">each a state and a question</text>
+<path class="line" d="M214 55 L231 55" marker-end="url(#tip)"/>
+<rect class="box" x="456" y="18" width="200" height="74" rx="6"/>
+<text x="468" y="39" class="name" text-anchor="start">Prompt</text>
+<text x="468" y="57" class="label muted" text-anchor="start">State / Question / Options</text>
+<text x="468" y="72" class="label muted" text-anchor="start">codes A, B, C…; order shuffled</text>
+<path class="line" d="M436 55 L453 55" marker-end="url(#tip)"/>
+<rect class="box" x="678" y="18" width="200" height="74" rx="6"/>
+<text x="690" y="39" class="name" text-anchor="start">Readout</text>
+<text x="690" y="57" class="label muted" text-anchor="start">the one token after the</text>
+<text x="690" y="72" class="label muted" text-anchor="start">prompt, thinking off</text>
+<path class="line" d="M658 55 L675 55" marker-end="url(#tip)"/>
+<text x="12" y="173" class="name" text-anchor="start">Training</text>
+<rect class="box" x="116" y="132" width="200" height="74" rx="6"/>
+<text x="128" y="153" class="name" text-anchor="start">Loss</text>
+<text x="128" y="171" class="label muted" text-anchor="start">cross-entropy of that token</text>
+<text x="128" y="186" class="label muted" text-anchor="start">over the whole vocabulary</text>
+<rect class="box" x="338" y="132" width="200" height="74" rx="6"/>
+<text x="350" y="153" class="name" text-anchor="start">Step</text>
+<text x="350" y="171" class="label muted" text-anchor="start">96 records, one AdamW step</text>
+<text x="350" y="186" class="label muted" text-anchor="start">rank-32 LoRA, base frozen</text>
+<path class="line" d="M318 169 L335 169" marker-end="url(#tip)"/>
+<text x="12" y="271" class="name" text-anchor="start">Evaluation</text>
+<rect class="box" x="116" y="230" width="200" height="74" rx="6"/>
+<text x="128" y="251" class="name" text-anchor="start">Dev records</text>
+<text x="128" y="269" class="label muted" text-anchor="start">2,000 records held out of</text>
+<text x="128" y="284" class="label muted" text-anchor="start">the files the mix trains on</text>
+<rect class="box" x="338" y="230" width="200" height="74" rx="6"/>
+<text x="350" y="251" class="name" text-anchor="start">Other languages</text>
+<text x="350" y="269" class="label muted" text-anchor="start">800 requests in languages</text>
+<text x="350" y="284" class="label muted" text-anchor="start">the mix does not train on</text>
+<path class="line" d="M318 267 L335 267" marker-end="url(#tip)"/>
+<rect class="box" x="560" y="230" width="200" height="74" rx="6"/>
+<text x="572" y="251" class="name" text-anchor="start">Compare</text>
+<text x="572" y="269" class="label muted" text-anchor="start">the base model against the</text>
+<text x="572" y="284" class="label muted" text-anchor="start">adapter, with 95% intervals</text>
+<path class="line" d="M540 267 L557 267" marker-end="url(#tip)"/>
+<path class="line" d="M778 94 L778 112 L102 112 L102 267 L113 267" marker-end="url(#tip)"/>
+<path class="line" d="M102 169 L113 169" marker-end="url(#tip)"/>
+</svg>

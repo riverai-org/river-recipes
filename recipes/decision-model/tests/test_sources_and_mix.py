@@ -466,12 +466,18 @@ class OwnRecordsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "holds no records"):
             own_records(self.write([]))
 
-    def test_the_record_the_readme_shows_is_one_this_package_accepts(self):
-        readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
-        examples = [block for block in re.findall(r"```json\n(.*?)\n```", readme, re.DOTALL) if '"questions"' in block]
-        self.assertEqual(len(examples), 1)
-        _, records = own_records(self.write([json.loads(examples[0])]))
-        self.assertEqual({question.kind for question in records[0].questions.values()}, {"choice", "noul", "score"})
+    def test_the_records_the_readme_and_the_guide_show_are_ones_this_package_accepts(self):
+        root = Path(__file__).resolve().parents[1]
+        shown = {}
+        for name in ("README.md", "GUIDE.md"):
+            text = (root / name).read_text(encoding="utf-8")
+            examples = [
+                block for block in re.findall(r"```json\n(.*?)\n```", text, re.DOTALL) if '"questions"' in block
+            ]
+            self.assertEqual(len(examples), 1, name)
+            _, records = own_records(self.write([json.loads(examples[0])]))
+            shown[name] = {question.kind for question in records[0].questions.values()}
+        self.assertEqual(shown, {"README.md": {"noul"}, "GUIDE.md": {"choice", "noul", "score"}})
 
     def test_a_mix_needs_some_source(self):
         with self.assertRaisesRegex(ValueError, "needs the public sources"):

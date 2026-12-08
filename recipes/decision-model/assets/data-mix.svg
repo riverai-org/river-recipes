@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img" aria-labelledby="title desc">
+<title id="title">The public mix</title>
+<desc id="desc">BANKING77: 5,000 train records, a customer request: which of 77 banking intents, CC-BY-4.0; CLINC150: 6,000 train records, an utterance: which of 150 intents, or out of scope, CC-BY-3.0; GSM8K: 3,000 train records, a word problem: which of five numbers is the answer, MIT; MASSIVE 1.1: 6,000 train records, a request in one of twelve languages: which of 60 intents, CC-BY-4.0; HANS: 2,000 train records, does the premise entail the hypothesis, yes or no, MIT. Another 400 records of every dataset are held out as dev.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .small { font-size: 11px; } .label { font-size: 12px; } .name { font-size: 13px; font-weight: 600; }
+  .muted { fill: #59636e; }
+  .value { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  .card { fill: #ffffff; stroke: #d1d9e0; } .box { fill: #f6f8fa; stroke: #d1d9e0; }
+  .line { stroke: #59636e; fill: none; } .grid { stroke: #d1d9e0; } .head { fill: #59636e; }
+  .before { fill: #8c959f; } .after { fill: #2f81f7; }
+  .ahead { fill: #0969da; } .behind { fill: #cf222e; } .level { fill: #59636e; }
+  .to-ahead { stroke: #0969da; } .to-behind { stroke: #cf222e; } .to-level { stroke: #59636e; }
+  .base { fill: #ffffff; stroke: #59636e; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f6fc; } .muted { fill: #9198a1; } .value { stroke: #0d1117; }
+    .card { fill: #0d1117; stroke: #3d444d; } .box { fill: #151b23; stroke: #3d444d; }
+    .line { stroke: #9198a1; } .grid { stroke: #3d444d; } .head { fill: #9198a1; }
+    .ahead { fill: #58a6ff; } .behind { fill: #f85149; } .level { fill: #9198a1; }
+    .to-ahead { stroke: #58a6ff; } .to-behind { stroke: #f85149; } .to-level { stroke: #9198a1; }
+    .base { fill: #0d1117; stroke: #9198a1; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="799" height="219" rx="8"/>
+<text x="14" y="26" class="name" text-anchor="start">The public mix: 22,000 train records from 5 datasets</text>
+<text x="14" y="61" class="name" text-anchor="start">BANKING77</text>
+<rect class="after" x="138" y="50" width="125" height="14" rx="2"/>
+<text x="271" y="61" class="label" text-anchor="start">5,000</text>
+<text x="340" y="61" class="label muted" text-anchor="start">a customer request: which of 77 banking intents</text>
+<text x="786" y="61" class="small muted" text-anchor="end">CC-BY-4.0</text>
+<text x="14" y="89" class="name" text-anchor="start">CLINC150</text>
+<rect class="after" x="138" y="78" width="150" height="14" rx="2"/>
+<text x="296" y="89" class="label" text-anchor="start">6,000</text>
+<text x="340" y="89" class="label muted" text-anchor="start">an utterance: which of 150 intents, or out of scope</text>
+<text x="786" y="89" class="small muted" text-anchor="end">CC-BY-3.0</text>
+<text x="14" y="117" class="name" text-anchor="start">GSM8K</text>
+<rect class="after" x="138" y="106" width="75" height="14" rx="2"/>
+<text x="221" y="117" class="label" text-anchor="start">3,000</text>
+<text x="340" y="117" class="label muted" text-anchor="start">a word problem: which of five numbers is the answer</text>
+<text x="786" y="117" class="small muted" text-anchor="end">MIT</text>
+<text x="14" y="145" class="name" text-anchor="start">MASSIVE 1.1</text>
+<rect class="after" x="138" y="134" width="150" height="14" rx="2"/>
+<text x="296" y="145" class="label" text-anchor="start">6,000</text>
+<text x="340" y="145" class="label muted" text-anchor="start">a request in one of twelve languages: which of 60 intents</text>
+<text x="786" y="145" class="small muted" text-anchor="end">CC-BY-4.0</text>
+<text x="14" y="173" class="name" text-anchor="start">HANS</text>
+<rect class="after" x="138" y="162" width="50" height="14" rx="2"/>
+<text x="196" y="173" class="label" text-anchor="start">2,000</text>
+<text x="340" y="173" class="label muted" text-anchor="start">does the premise entail the hypothesis, yes or no</text>
+<text x="786" y="173" class="small muted" text-anchor="end">MIT</text>
+<text x="14" y="206" class="small muted" text-anchor="start">Another 400 records of every dataset are held out as dev records. Each record is a state and a typed question.</text>
+</svg>

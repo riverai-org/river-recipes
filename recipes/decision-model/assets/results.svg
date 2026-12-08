@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-labelledby="title desc">
+<title id="title">Accuracy before and after training</title>
+<desc id="desc">Dev records, 2,000 records: qwen3.6-35b-a3b 0.761 before and 0.911 after, a change of +0.150 with a 95% interval of +0.134 to +0.166; qwen3.8-27b 0.792 before and 0.916 after, a change of +0.124 with a 95% interval of +0.106 to +0.142. Held-out languages, 800 records: qwen3.6-35b-a3b 0.689 before and 0.830 after, a change of +0.141 with a 95% interval of +0.116 to +0.167; qwen3.8-27b 0.725 before and 0.811 after, a change of +0.086 with a 95% interval of +0.055 to +0.118.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .small { font-size: 11px; } .label { font-size: 12px; } .name { font-size: 13px; font-weight: 600; }
+  .muted { fill: #59636e; }
+  .value { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  .card { fill: #ffffff; stroke: #d1d9e0; } .box { fill: #f6f8fa; stroke: #d1d9e0; }
+  .line { stroke: #59636e; fill: none; } .grid { stroke: #d1d9e0; } .head { fill: #59636e; }
+  .before { fill: #8c959f; } .after { fill: #2f81f7; }
+  .ahead { fill: #0969da; } .behind { fill: #cf222e; } .level { fill: #59636e; }
+  .to-ahead { stroke: #0969da; } .to-behind { stroke: #cf222e; } .to-level { stroke: #59636e; }
+  .base { fill: #ffffff; stroke: #59636e; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f6fc; } .muted { fill: #9198a1; } .value { stroke: #0d1117; }
+    .card { fill: #0d1117; stroke: #3d444d; } .box { fill: #151b23; stroke: #3d444d; }
+    .line { stroke: #9198a1; } .grid { stroke: #3d444d; } .head { fill: #9198a1; }
+    .ahead { fill: #58a6ff; } .behind { fill: #f85149; } .level { fill: #9198a1; }
+    .to-ahead { stroke: #58a6ff; } .to-behind { stroke: #f85149; } .to-level { stroke: #9198a1; }
+    .base { fill: #0d1117; stroke: #9198a1; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="799" height="299" rx="8"/>
+<text x="64" y="26" class="name" text-anchor="start">Accuracy over the option codes, before and after training</text>
+<line class="grid" x1="64" y1="214" x2="560" y2="214"/>
+<text x="56" y="218" class="small muted" text-anchor="end">0.00</text>
+<line class="grid" x1="64" y1="174" x2="560" y2="174"/>
+<text x="56" y="178" class="small muted" text-anchor="end">0.25</text>
+<line class="grid" x1="64" y1="134" x2="560" y2="134"/>
+<text x="56" y="138" class="small muted" text-anchor="end">0.50</text>
+<line class="grid" x1="64" y1="94" x2="560" y2="94"/>
+<text x="56" y="98" class="small muted" text-anchor="end">0.75</text>
+<line class="grid" x1="64" y1="54" x2="560" y2="54"/>
+<text x="56" y="58" class="small muted" text-anchor="end">1.00</text>
+<rect class="before" x="90" y="92.2" width="34" height="121.8"/>
+<text x="107" y="87.2" class="small value" text-anchor="middle">0.761</text>
+<rect class="after" x="128" y="68.2" width="34" height="145.8"/>
+<text x="145" y="63.2" class="small value" text-anchor="middle">0.911</text>
+<text x="126" y="231" class="label" text-anchor="middle">qwen3.6-35b-a3b</text>
+<text x="126" y="247" class="name" text-anchor="middle">+0.150</text>
+<text x="126" y="261" class="small muted" text-anchor="middle">(+0.134 to +0.166)</text>
+<rect class="before" x="214" y="87.3" width="34" height="126.7"/>
+<text x="231" y="82.3" class="small value" text-anchor="middle">0.792</text>
+<rect class="after" x="252" y="67.4" width="34" height="146.6"/>
+<text x="269" y="62.4" class="small value" text-anchor="middle">0.916</text>
+<text x="250" y="231" class="label" text-anchor="middle">qwen3.8-27b</text>
+<text x="250" y="247" class="name" text-anchor="middle">+0.124</text>
+<text x="250" y="261" class="small muted" text-anchor="middle">(+0.106 to +0.142)</text>
+<text x="188" y="284" class="label" text-anchor="middle">Dev records, 2,000</text>
+<rect class="before" x="338" y="103.8" width="34" height="110.2"/>
+<text x="355" y="98.8" class="small value" text-anchor="middle">0.689</text>
+<rect class="after" x="376" y="81.2" width="34" height="132.8"/>
+<text x="393" y="76.2" class="small value" text-anchor="middle">0.830</text>
+<text x="374" y="231" class="label" text-anchor="middle">qwen3.6-35b-a3b</text>
+<text x="374" y="247" class="name" text-anchor="middle">+0.141</text>
+<text x="374" y="261" class="small muted" text-anchor="middle">(+0.116 to +0.167)</text>
+<rect class="before" x="462" y="98" width="34" height="116"/>
+<text x="479" y="93" class="small value" text-anchor="middle">0.725</text>
+<rect class="after" x="500" y="84.2" width="34" height="129.8"/>
+<text x="517" y="79.2" class="small value" text-anchor="middle">0.811</text>
+<text x="498" y="231" class="label" text-anchor="middle">qwen3.8-27b</text>
+<text x="498" y="247" class="name" text-anchor="middle">+0.086</text>
+<text x="498" y="261" class="small muted" text-anchor="middle">(+0.055 to +0.118)</text>
+<text x="436" y="284" class="label" text-anchor="middle">Held-out languages, 800</text>
+<rect class="before" x="588" y="61" width="12" height="12"/>
+<text x="608" y="72" class="name" text-anchor="start">Base model</text>
+<rect class="after" x="588" y="87" width="12" height="12"/>
+<text x="608" y="98" class="name" text-anchor="start">With the trained adapter</text>
+<text x="588" y="130" class="small muted" text-anchor="start">Under each pair: the change</text>
+<text x="588" y="145" class="small muted" text-anchor="start">and its 95% interval.</text>
+<text x="588" y="175" class="small muted" text-anchor="start">One run of each preset.</text>
+</svg>

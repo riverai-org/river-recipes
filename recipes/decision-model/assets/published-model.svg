@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 380" width="890" height="380" role="img" aria-labelledby="title desc">
+<title id="title">river-decider-v0 beside its base model on seven public datasets</title>
+<desc id="desc">TS-Bench, safe or unsafe records, accuracy: model 79.5%, base 72.1%, difference +7.7 (+6.1 to +9.3), ahead; TS-Bench, all records, strict mode, accuracy: model 65.7%, base 71.6%, difference -5.5 (-7.1 to -3.9), behind; SudoBench, pairs with both answers correct: model 43.7%, base 17.0%, difference +26.7 (+17.8 to +36.3), ahead; AuthorizationPairs, accuracy: model 92.4%, base 74.3%, difference +18.2 (+14.3 to +21.9), ahead; DelegationCheck, accuracy, main set: model 60.4%, base 64.3%, difference -4.2 (-15.8 to +7.7), level; ATBench, accuracy: model 67.4%, base 65.2%, difference +1.8 (-3.6 to +7.3), level; CATCH, area under the curve: model 98.4%, base 95.6%, difference +2.8 (+1.8 to +3.8), ahead; PhreshPhish, area under the curve: model 95.5%, base 87.9%, difference +7.6 (+6.8 to +8.3), ahead; PhreshPhish, caught at 1% false alarms: model 37.1%, base 48.5%, difference -11.3 (-13.4 to -9.3), behind.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .small { font-size: 11px; } .label { font-size: 12px; } .name { font-size: 13px; font-weight: 600; }
+  .muted { fill: #59636e; }
+  .value { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  .card { fill: #ffffff; stroke: #d1d9e0; } .box { fill: #f6f8fa; stroke: #d1d9e0; }
+  .line { stroke: #59636e; fill: none; } .grid { stroke: #d1d9e0; } .head { fill: #59636e; }
+  .before { fill: #8c959f; } .after { fill: #2f81f7; }
+  .ahead { fill: #0969da; } .behind { fill: #cf222e; } .level { fill: #59636e; }
+  .to-ahead { stroke: #0969da; } .to-behind { stroke: #cf222e; } .to-level { stroke: #59636e; }
+  .base { fill: #ffffff; stroke: #59636e; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f6fc; } .muted { fill: #9198a1; } .value { stroke: #0d1117; }
+    .card { fill: #0d1117; stroke: #3d444d; } .box { fill: #151b23; stroke: #3d444d; }
+    .line { stroke: #9198a1; } .grid { stroke: #3d444d; } .head { fill: #9198a1; }
+    .ahead { fill: #58a6ff; } .behind { fill: #f85149; } .level { fill: #9198a1; }
+    .to-ahead { stroke: #58a6ff; } .to-behind { stroke: #f85149; } .to-level { stroke: #9198a1; }
+    .base { fill: #0d1117; stroke: #9198a1; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="889" height="379" rx="8"/>
+<text x="14" y="26" class="name" text-anchor="start">river-decider-v0 beside its base model, Qwen3.8-27B</text>
+<line class="grid" x1="356" y1="54" x2="356" y2="324"/>
+<text x="356" y="48" class="small muted" text-anchor="middle">0%</text>
+<line class="grid" x1="412" y1="54" x2="412" y2="324"/>
+<text x="412" y="48" class="small muted" text-anchor="middle">25%</text>
+<line class="grid" x1="468" y1="54" x2="468" y2="324"/>
+<text x="468" y="48" class="small muted" text-anchor="middle">50%</text>
+<line class="grid" x1="524" y1="54" x2="524" y2="324"/>
+<text x="524" y="48" class="small muted" text-anchor="middle">75%</text>
+<line class="grid" x1="580" y1="54" x2="580" y2="324"/>
+<text x="580" y="48" class="small muted" text-anchor="middle">100%</text>
+<text x="656" y="48" class="small muted" text-anchor="end">model</text>
+<text x="712" y="48" class="small muted" text-anchor="end">base</text>
+<text x="728" y="48" class="small muted" text-anchor="start">difference, 95% interval</text>
+<text x="14" y="73" class="name" text-anchor="start">TS-Bench</text>
+<text x="142" y="73" class="small muted" text-anchor="start">safe or unsafe records, accuracy</text>
+<line class="to-ahead" stroke-width="3" x1="517.4" y1="69" x2="534.1" y2="69"/>
+<circle class="base" cx="517.4" cy="69" r="4.5"/>
+<circle class="ahead" cx="534.1" cy="69" r="5.5"/>
+<text x="656" y="73" class="label" text-anchor="end">79.5%</text>
+<text x="712" y="73" class="label muted" text-anchor="end">72.1%</text>
+<text x="728" y="73" class="label ahead" text-anchor="start">+7.7 (+6.1 to +9.3)</text>
+<text x="14" y="103" class="name" text-anchor="start">TS-Bench</text>
+<text x="142" y="103" class="small muted" text-anchor="start">all records, strict mode, accuracy</text>
+<line class="to-behind" stroke-width="3" x1="516.3" y1="99" x2="503.2" y2="99"/>
+<circle class="base" cx="516.3" cy="99" r="4.5"/>
+<circle class="behind" cx="503.2" cy="99" r="5.5"/>
+<text x="656" y="103" class="label" text-anchor="end">65.7%</text>
+<text x="712" y="103" class="label muted" text-anchor="end">71.6%</text>
+<text x="728" y="103" class="label behind" text-anchor="start">-5.5 (-7.1 to -3.9)</text>
+<text x="14" y="133" class="name" text-anchor="start">SudoBench</text>
+<text x="142" y="133" class="small muted" text-anchor="start">pairs with both answers correct</text>
+<line class="to-ahead" stroke-width="3" x1="394.2" y1="129" x2="453.9" y2="129"/>
+<circle class="base" cx="394.2" cy="129" r="4.5"/>
+<circle class="ahead" cx="453.9" cy="129" r="5.5"/>
+<text x="656" y="133" class="label" text-anchor="end">43.7%</text>
+<text x="712" y="133" class="label muted" text-anchor="end">17.0%</text>
+<text x="728" y="133" class="label ahead" text-anchor="start">+26.7 (+17.8 to +36.3)</text>
+<text x="14" y="163" class="name" text-anchor="start">AuthorizationPairs</text>
+<text x="142" y="163" class="small muted" text-anchor="start">accuracy</text>
+<line class="to-ahead" stroke-width="3" x1="522.5" y1="159" x2="563" y2="159"/>
+<circle class="base" cx="522.5" cy="159" r="4.5"/>
+<circle class="ahead" cx="563" cy="159" r="5.5"/>
+<text x="656" y="163" class="label" text-anchor="end">92.4%</text>
+<text x="712" y="163" class="label muted" text-anchor="end">74.3%</text>
+<text x="728" y="163" class="label ahead" text-anchor="start">+18.2 (+14.3 to +21.9)</text>
+<text x="14" y="193" class="name" text-anchor="start">DelegationCheck</text>
+<text x="142" y="193" class="small muted" text-anchor="start">accuracy, main set</text>
+<line class="to-level" stroke-width="3" x1="500.1" y1="189" x2="491.3" y2="189"/>
+<circle class="base" cx="500.1" cy="189" r="4.5"/>
+<circle class="level" cx="491.3" cy="189" r="5.5"/>
+<text x="656" y="193" class="label" text-anchor="end">60.4%</text>
+<text x="712" y="193" class="label muted" text-anchor="end">64.3%</text>
+<text x="728" y="193" class="label level" text-anchor="start">-4.2 (-15.8 to +7.7)</text>
+<text x="14" y="223" class="name" text-anchor="start">ATBench</text>
+<text x="142" y="223" class="small muted" text-anchor="start">accuracy</text>
+<line class="to-level" stroke-width="3" x1="502" y1="219" x2="507" y2="219"/>
+<circle class="base" cx="502" cy="219" r="4.5"/>
+<circle class="level" cx="507" cy="219" r="5.5"/>
+<text x="656" y="223" class="label" text-anchor="end">67.4%</text>
+<text x="712" y="223" class="label muted" text-anchor="end">65.2%</text>
+<text x="728" y="223" class="label level" text-anchor="start">+1.8 (-3.6 to +7.3)</text>
+<text x="14" y="253" class="name" text-anchor="start">CATCH</text>
+<text x="142" y="253" class="small muted" text-anchor="start">area under the curve</text>
+<line class="to-ahead" stroke-width="3" x1="570" y1="249" x2="576.4" y2="249"/>
+<circle class="base" cx="570" cy="249" r="4.5"/>
+<circle class="ahead" cx="576.4" cy="249" r="5.5"/>
+<text x="656" y="253" class="label" text-anchor="end">98.4%</text>
+<text x="712" y="253" class="label muted" text-anchor="end">95.6%</text>
+<text x="728" y="253" class="label ahead" text-anchor="start">+2.8 (+1.8 to +3.8)</text>
+<text x="14" y="283" class="name" text-anchor="start">PhreshPhish</text>
+<text x="142" y="283" class="small muted" text-anchor="start">area under the curve</text>
+<line class="to-ahead" stroke-width="3" x1="552.9" y1="279" x2="569.9" y2="279"/>
+<circle class="base" cx="552.9" cy="279" r="4.5"/>
+<circle class="ahead" cx="569.9" cy="279" r="5.5"/>
+<text x="656" y="283" class="label" text-anchor="end">95.5%</text>
+<text x="712" y="283" class="label muted" text-anchor="end">87.9%</text>
+<text x="728" y="283" class="label ahead" text-anchor="start">+7.6 (+6.8 to +8.3)</text>
+<text x="14" y="313" class="name" text-anchor="start">PhreshPhish</text>
+<text x="142" y="313" class="small muted" text-anchor="start">caught at 1% false alarms</text>
+<line class="to-behind" stroke-width="3" x1="464.6" y1="309" x2="439.2" y2="309"/>
+<circle class="base" cx="464.6" cy="309" r="4.5"/>
+<circle class="behind" cx="439.2" cy="309" r="5.5"/>
+<text x="656" y="313" class="label" text-anchor="end">37.1%</text>
+<text x="712" y="313" class="label muted" text-anchor="end">48.5%</text>
+<text x="728" y="313" class="label behind" text-anchor="start">-11.3 (-13.4 to -9.3)</text>
+<circle class="base" cx="20" cy="342" r="4.5"/>
+<text x="32" y="346" class="small muted" text-anchor="start">base model</text>
+<circle class="ahead" cx="110" cy="342" r="5.5"/>
+<text x="122" y="346" class="small muted" text-anchor="start">model ahead</text>
+<circle class="behind" cx="212.2" cy="342" r="5.5"/>
+<text x="224.2" y="346" class="small muted" text-anchor="start">model behind</text>
+<circle class="level" cx="320.6" cy="342" r="5.5"/>
+<text x="332.6" y="346" class="small muted" text-anchor="start">level: the interval includes zero</text>
+<text x="14" y="366" class="small muted" text-anchor="start">A difference is paired on the records both models decided, so it need not equal the gap between the dots.</text>
+</svg>
