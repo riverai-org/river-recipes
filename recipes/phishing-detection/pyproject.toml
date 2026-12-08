@@ -1,0 +1,38 @@
+[project]
+name = "phishing-detection-recipe"
+version = "0.1.0.dev0"
+description = "Supervised LoRA recipe that trains a model to tell phishing pages from benign ones with one token, on River"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+# 0.23.0 is the river-client release this recipe was written against: CustomLoss with model.prepare_loss, and
+# gradient accumulation through forward_backward(zero_out=...). The custom-loss extra brings PyTorch, which
+# captures the loss graph on the CPU and runs the local toy model. On Linux, install PyTorch from its CPU index
+# (see README.md): PyPI's default wheel there pulls the NVIDIA CUDA libraries, which this recipe never uses.
+# pyarrow reads the dataset's Parquet shards.
+dependencies = ["river-client[custom-loss]>=0.23.0", "pyarrow>=17"]
+
+[project.optional-dependencies]
+# What the full test suite uses beyond the package: hatchling builds the release artifacts the tests scan. Those
+# tests skip without it.
+test = ["pytest>=8", "hatchling"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phishing_detection_recipe"]  # the presets and the source lock ship with it
+
+[tool.hatch.build.targets.sdist]
+# An allowlist: nothing outside these paths is published.
+only-include = ["src", "tests", "assets", "results", "README.md", "DATA_LICENSES.md", "NOTICE.md", "PROTOCOL.md", "LICENSE", "Dockerfile", ".dockerignore", "pyproject.toml"]
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

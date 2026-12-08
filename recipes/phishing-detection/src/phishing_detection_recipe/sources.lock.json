@@ -1,0 +1,258 @@
+{
+ "schema": 1,
+ "retrieved": "2026-12-06",
+ "note": "The files this recipe reads, pinned to one commit of the publisher's repository by size and SHA-256, with the publisher's own licence terms. DATA_LICENSES.md explains the entry.",
+ "dataset": {
+  "name": "phreshphish",
+  "title": "PhreshPhish",
+  "publisher": "PhreshPhish (Dalton et al.; the paper's authors give OpenText as their affiliation)",
+  "repository": "https://huggingface.co/datasets/phreshphish/phreshphish",
+  "commit": "eca603e0ecd4f698f8d4d226c088659e72681239",
+  "version": "v1.0.1",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "condition": "should only be used for anti-phishing research",
+  "attribution": "PhreshPhish by Dalton, Gowda, Rao, Pargi, Hadj Khodabakhshi, Rombs, Jou and Marwah (2025, PhreshPhish: A Real-World, High-Quality, Large-Scale Phishing Website Dataset and Benchmark, arXiv:2507.10854), CC BY 4.0.",
+  "license_evidence": [
+   {
+    "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/README.md",
+    "sha256": "ec3ac7b4e3a3b331dbb7be8719b2875e2cc2708656bb30a6750a188796ea2fc0",
+    "states": "The dataset card, written by the publisher: its metadata line 'license: cc-by-4.0' and its section 'License & Terms of Use'."
+   },
+   {
+    "url": "https://arxiv.org/pdf/2507.10854",
+    "sha256": "815aadcf076c43e27947f14bdca52b7dc9262a9efa9ecfc7770347859d568490",
+    "states": "The paper, version 2 (Dalton et al.): how the pages were collected (section 3) and how personal data was handled (appendix A.2)."
+   },
+   {
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "states": "The licence."
+   }
+  ]
+ },
+ "train_shards_rule": "every seventh shard of the train split, from data/train-000.parquet: eight of its 56 shards",
+ "benchmark_lists": {
+  "benign": 90262,
+  "phish": 28476
+ },
+ "files": [
+  {
+   "path": "data/train-000.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-000.parquet",
+   "sha256": "9a9c693a95daeddb127c4446df4c5673b3f1a39e457ffe964b9849069bd739fe",
+   "bytes": 49639686,
+   "role": "train"
+  },
+  {
+   "path": "data/train-007.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-007.parquet",
+   "sha256": "6ea74e3fe2fb8e60aeb1e839b768c63f847a53a4b522eaeb039f646fef7e6d99",
+   "bytes": 470883056,
+   "role": "train"
+  },
+  {
+   "path": "data/train-014.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-014.parquet",
+   "sha256": "e179724438ea500e2a171b8b8f7b01dc51f312fb7bad94af4657bf199fff65c6",
+   "bytes": 528280696,
+   "role": "train"
+  },
+  {
+   "path": "data/train-021.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-021.parquet",
+   "sha256": "86b046714343896da9d33a47b650ddc3fa7dda16c46b613919c9e121e68131c4",
+   "bytes": 542055394,
+   "role": "train"
+  },
+  {
+   "path": "data/train-028.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-028.parquet",
+   "sha256": "30b2b5f3dbcaeae4da5a2d08d1021e5bb365404592994d0c824b34477284f4af",
+   "bytes": 519883269,
+   "role": "train"
+  },
+  {
+   "path": "data/train-035.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-035.parquet",
+   "sha256": "7a416d88e6788a27433844dfce0dacaaf24c7e239ae15ef175444e0dd5eb6232",
+   "bytes": 539652745,
+   "role": "train"
+  },
+  {
+   "path": "data/train-042.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-042.parquet",
+   "sha256": "efc332a8f4e84acd524e34e4b862f3a9f6d415ca2227c4fe5f12cad2e2d0033b",
+   "bytes": 556020581,
+   "role": "train"
+  },
+  {
+   "path": "data/train-049.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/train-049.parquet",
+   "sha256": "f33cade179e5463c199be6d91697780dee5e9a968719979f679f0948776e87d5",
+   "bytes": 493483710,
+   "role": "train"
+  },
+  {
+   "path": "data/test-000.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-000.parquet",
+   "sha256": "9ae7908b64cc75669e4be4cbd0fec884ac2b3f4984211eacfbf013a2ada12851",
+   "bytes": 55340975,
+   "role": "test"
+  },
+  {
+   "path": "data/test-001.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-001.parquet",
+   "sha256": "bb122ccb309436b92e7edf11792d53efdbde46c4b5d2ad7d39a7d48b50d2b00f",
+   "bytes": 349640343,
+   "role": "test"
+  },
+  {
+   "path": "data/test-002.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-002.parquet",
+   "sha256": "da3e9b1fb7e537ea951bb6e9ac68ae5a0c48e6590714f2b90ecf5dd96276d894",
+   "bytes": 309443239,
+   "role": "test"
+  },
+  {
+   "path": "data/test-003.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-003.parquet",
+   "sha256": "c6157aeddfc5eff2728e88ccc61186464e4e6861bee0ae841a830be9ebc7cf17",
+   "bytes": 371223967,
+   "role": "test"
+  },
+  {
+   "path": "data/test-004.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-004.parquet",
+   "sha256": "b20de434400f3030dd711a1e4f6e012397d1c2889d575b21aa747f8c5ae04df1",
+   "bytes": 378348158,
+   "role": "test"
+  },
+  {
+   "path": "data/test-005.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-005.parquet",
+   "sha256": "19b0ecd6a657a11a3fb43dcb22e260eb5b5c8d7a0dcee880b4705a9ee2ef1c6f",
+   "bytes": 401642506,
+   "role": "test"
+  },
+  {
+   "path": "data/test-006.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-006.parquet",
+   "sha256": "a34c4ad85cf863af950cad8251717cba3642ae0c0e7bd8ab245a29a63139d187",
+   "bytes": 421478326,
+   "role": "test"
+  },
+  {
+   "path": "data/test-007.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-007.parquet",
+   "sha256": "f91281ac9a8bbf39fe9146e115be5e74cf3d59719c2f06bb38178fbaa9d6719b",
+   "bytes": 454488388,
+   "role": "test"
+  },
+  {
+   "path": "data/test-008.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-008.parquet",
+   "sha256": "82e7216cef17bd78f83ee3339a980d0e09ef864c83f3e8222ef809b961821252",
+   "bytes": 456990152,
+   "role": "test"
+  },
+  {
+   "path": "data/test-009.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-009.parquet",
+   "sha256": "a18e27d35f3a06983c1734f875093f45dbd041ea39e796f8d762f5712f800be6",
+   "bytes": 483918414,
+   "role": "test"
+  },
+  {
+   "path": "data/test-010.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-010.parquet",
+   "sha256": "b5d9ca33207b70e2c22aeef6cdec1f294a7ce5f843c6033e208c6f520c85cfdd",
+   "bytes": 530323891,
+   "role": "test"
+  },
+  {
+   "path": "data/test-011.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-011.parquet",
+   "sha256": "585cf9cfa0ddb54421bfccedb26590dd87426908e814f1290b1986c2e750f0e5",
+   "bytes": 500273254,
+   "role": "test"
+  },
+  {
+   "path": "data/test-012.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-012.parquet",
+   "sha256": "3bbffccd4269ac723febeacc01905b2d52d1f98242f5bf18a82093cc4f4cdf97",
+   "bytes": 524605977,
+   "role": "test"
+  },
+  {
+   "path": "data/test-013.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-013.parquet",
+   "sha256": "81daa4b68fca7b2df4d144145e80a09355d963e290d277c9976fb5a988b5e1f3",
+   "bytes": 497270955,
+   "role": "test"
+  },
+  {
+   "path": "data/test-014.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-014.parquet",
+   "sha256": "8e30a3b2419604ce578f341392bd6e3878abdae38d7b3e38adb107bf2f557c03",
+   "bytes": 478593835,
+   "role": "test"
+  },
+  {
+   "path": "data/test-015.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-015.parquet",
+   "sha256": "9d2589e528116c862aba4eed4ce0b4778172e8b82f2ac3c4157153666bb68adc",
+   "bytes": 502425981,
+   "role": "test"
+  },
+  {
+   "path": "data/test-016.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-016.parquet",
+   "sha256": "3d9f97863ee0c88448487d4a13c4947951d62e65e571ed695e8bb69108995ba7",
+   "bytes": 523758907,
+   "role": "test"
+  },
+  {
+   "path": "data/test-017.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-017.parquet",
+   "sha256": "66b916bc81a28f172ee807acedb497096993f64266459af8d785bc09d4d127d1",
+   "bytes": 516672678,
+   "role": "test"
+  },
+  {
+   "path": "data/test-018.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-018.parquet",
+   "sha256": "aaa23d30b1c242b94000b5243dfb855f715f95fdbc0fd345f9ec4d30aeda36b1",
+   "bytes": 567766583,
+   "role": "test"
+  },
+  {
+   "path": "data/test-019.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-019.parquet",
+   "sha256": "c7169aa4564a95e4950f05bc3281a66fe58f2b31eb1594b62a693de65da7508c",
+   "bytes": 504129805,
+   "role": "test"
+  },
+  {
+   "path": "data/test-020.parquet",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/data/test-020.parquet",
+   "sha256": "77d312fe7dc92fc3b2ed208ab55b148b2032345091ad44d513b479241013d18e",
+   "bytes": 347423824,
+   "role": "test"
+  },
+  {
+   "path": "benchmark/benign.txt",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/benchmark/benign.txt",
+   "sha256": "e4ff24c49ebc4a6b07bf82c4fd2c6a9f260da89092dd27b3966d140c2ba38289",
+   "bytes": 5867030,
+   "role": "benchmark-benign"
+  },
+  {
+   "path": "benchmark/phish.txt",
+   "url": "https://huggingface.co/datasets/phreshphish/phreshphish/resolve/eca603e0ecd4f698f8d4d226c088659e72681239/benchmark/phish.txt",
+   "sha256": "1729c97c6863e4b9879316dc7c70fa885e0f7fd32ea8f5124964a329f1988d73",
+   "bytes": 1850940,
+   "role": "benchmark-phish"
+  }
+ ]
+}

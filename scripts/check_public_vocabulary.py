@@ -68,6 +68,15 @@ ALLOWED_HOST_SUFFIXES = {
 # Names allowed as an exact match only, so their subdomains stay blocked.
 ALLOWED_HOST_NAMES = {
     "amazon.com",  # "Copyright Amazon.com Inc. or its affiliates", the MASSIVE dataset's attribution line
+    # phishing-detection: "www.w3.org" is the SVG namespace, which its two SVG pictures must name. The others are
+    # named in comments of the standard library's HTML parser, which the example carries a copy of, and in
+    # CPython's LICENSE file, which it carries whole beside that copy.
+    "www.w3.org",
+    "w3.org",
+    "www.planetpublish.com",
+    "beopen.com",
+    "hdl.handle.net",
+    "www.pythonlabs.com",
 }
 
 # Hostname-shaped tokens are only interesting when they end in a TLD that real
@@ -98,6 +107,14 @@ ALLOWED_IPS = {"8.8.8.8", "8.8.4.4", "1.1.1.1"}
 # package it pins.
 ALLOWED_VERSION_QUADS = {
     "4.13.0.0",  # z3-solver, pinned by text-to-sql's VeriEQL setup
+}
+
+# Section numbers of a specification that are also valid dotted quads; each names where it is cited.
+ALLOWED_SECTION_QUADS = {
+    # The HTML specification, in comments of the HTML parser phishing-detection carries a copy of.
+    "8.1.2.2",
+    "8.2.4.44",
+    "8.2.4.45",
 }
 
 SKIP_FILES = {".gitleaks.toml"}  # pattern definitions, not content
@@ -159,6 +176,8 @@ def check_text(rel_path: str, text: str) -> list[str]:
         for match in IP_RE.finditer(line):
             ip = match.group(0)
             if ip in ALLOWED_IPS or ip in ALLOWED_VERSION_QUADS or ip.startswith(ALLOWED_IP_PREFIXES):
+                continue
+            if ip in ALLOWED_SECTION_QUADS:
                 continue
             if any(int(octet) > 255 for octet in ip.split(".")):
                 continue  # version-like token, not an address

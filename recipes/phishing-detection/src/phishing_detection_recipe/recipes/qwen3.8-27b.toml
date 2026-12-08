@@ -1,0 +1,24 @@
+# Qwen3.8-27B. Settings not listed here use the defaults in phishing_detection_recipe/config.py.
+
+[model]
+name = "Qwen/Qwen3.8-27B-FP8"
+tokenizer = "Qwen/Qwen3.8-27B-FP8"
+tokenizer_revision = "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a"  # a public Hugging Face commit (gitleaks:allow)
+
+[lora]
+rank = 32
+train_attn = true
+train_mlp = true
+train_unembed = false
+
+[training]
+learning_rate = 1e-4
+batch_size = 16
+max_tokens = 8192
+
+[objective]
+# "vocabulary" trains the answer token over the whole vocabulary, for a model read by generating one token.
+# "options" trains the choice between the two answers only. No label smoothing: the result is a ranking of pages by
+# the difference of the two answers' scores, and smoothing would pull confident pages together.
+normalise_over = "vocabulary"
+label_smoothing = 0.0
