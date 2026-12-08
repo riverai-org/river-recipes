@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 302" width="800" height="302" role="img" aria-labelledby="title desc">
+<title id="title">Phishing pages caught at each false-alarm target</title>
+<desc id="desc">Adapter: 96.5% caught with 1.0% false alarms at the 1% target, 97.8% caught with 1.9% false alarms at the 2% target, 98.6% caught with 5.9% false alarms at the 5% target, area under the curve 0.9961; Base model, untrained: 62.2% caught with 1.0% false alarms at the 1% target, 70.2% caught with 2.1% false alarms at the 2% target, 78.9% caught with 4.7% false alarms at the 5% target, area under the curve 0.9562; Page length alone, no model: 13.1% caught with 0.7% false alarms at the 1% target, 19.2% caught with 1.3% false alarms at the 2% target, 24.9% caught with 4.6% false alarms at the 5% target, area under the curve 0.8094. Flagging every page with no visible text catches 18.7% with 3.5% false alarms.</desc>
+<style>
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .small { font-size: 11px; } .label { font-size: 12px; } .name { font-size: 13px; font-weight: 600; }
+  .muted { fill: #59636e; }
+  .value { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  .card { fill: #ffffff; stroke: #d1d9e0; } .box { fill: #f6f8fa; stroke: #d1d9e0; }
+  .line { stroke: #59636e; fill: none; } .grid { stroke: #d1d9e0; } .head { fill: #59636e; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #f0f6fc; } .muted { fill: #9198a1; } .value { stroke: #0d1117; }
+    .card { fill: #0d1117; stroke: #3d444d; } .box { fill: #151b23; stroke: #3d444d; }
+    .line { stroke: #9198a1; } .grid { stroke: #3d444d; } .head { fill: #9198a1; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="799" height="301" rx="8"/>
+<text x="96" y="26" class="name" text-anchor="start">Phishing pages caught, by false-alarm target</text>
+<line class="grid" x1="96" y1="234" x2="520" y2="234"/>
+<text x="88" y="238" class="small muted" text-anchor="end">0%</text>
+<line class="grid" x1="96" y1="189" x2="520" y2="189"/>
+<text x="88" y="193" class="small muted" text-anchor="end">25%</text>
+<line class="grid" x1="96" y1="144" x2="520" y2="144"/>
+<text x="88" y="148" class="small muted" text-anchor="end">50%</text>
+<line class="grid" x1="96" y1="99" x2="520" y2="99"/>
+<text x="88" y="103" class="small muted" text-anchor="end">75%</text>
+<line class="grid" x1="96" y1="54" x2="520" y2="54"/>
+<text x="88" y="58" class="small muted" text-anchor="end">100%</text>
+<text x="88" y="254" class="small muted" text-anchor="end">false alarms</text>
+<text x="88" y="267" class="small muted" text-anchor="end">realised</text>
+<line class="line" stroke-dasharray="5 4" x1="96" y1="200.3" x2="520" y2="200.3"/>
+<rect x="103.7" y="60.4" width="38" height="173.6" fill="#2f81f7"/>
+<text x="122.7" y="55.4" class="small value" text-anchor="middle">96.5%</text>
+<text x="122.7" y="260" class="small muted" text-anchor="middle">1.0%</text>
+<rect x="147.7" y="122" width="38" height="112" fill="#8c959f"/>
+<text x="166.7" y="117" class="small value" text-anchor="middle">62.2%</text>
+<text x="166.7" y="260" class="small muted" text-anchor="middle">1.0%</text>
+<rect x="191.7" y="210.4" width="38" height="23.6" fill="#d4a72c"/>
+<text x="210.7" y="205.4" class="small value" text-anchor="middle">13.1%</text>
+<text x="210.7" y="260" class="small muted" text-anchor="middle">0.7%</text>
+<text x="166.7" y="286" class="label" text-anchor="middle">1% target</text>
+<rect x="245" y="58" width="38" height="176" fill="#2f81f7"/>
+<text x="264" y="53" class="small value" text-anchor="middle">97.8%</text>
+<text x="264" y="260" class="small muted" text-anchor="middle">1.9%</text>
+<rect x="289" y="107.6" width="38" height="126.4" fill="#8c959f"/>
+<text x="308" y="102.6" class="small value" text-anchor="middle">70.2%</text>
+<text x="308" y="260" class="small muted" text-anchor="middle">2.1%</text>
+<rect x="333" y="199.4" width="38" height="34.6" fill="#d4a72c"/>
+<text x="352" y="194.4" class="small value" text-anchor="middle">19.2%</text>
+<text x="352" y="260" class="small muted" text-anchor="middle">1.3%</text>
+<text x="308" y="286" class="label" text-anchor="middle">2% target</text>
+<rect x="386.3" y="56.5" width="38" height="177.5" fill="#2f81f7"/>
+<text x="405.3" y="51.5" class="small value" text-anchor="middle">98.6%</text>
+<text x="405.3" y="260" class="small muted" text-anchor="middle">5.9%</text>
+<rect x="430.3" y="92" width="38" height="142" fill="#8c959f"/>
+<text x="449.3" y="87" class="small value" text-anchor="middle">78.9%</text>
+<text x="449.3" y="260" class="small muted" text-anchor="middle">4.7%</text>
+<rect x="474.3" y="189.1" width="38" height="44.9" fill="#d4a72c"/>
+<text x="493.3" y="184.1" class="small value" text-anchor="middle">24.9%</text>
+<text x="493.3" y="260" class="small muted" text-anchor="middle">4.6%</text>
+<text x="449.3" y="286" class="label" text-anchor="middle">5% target</text>
+<rect x="548" y="61" width="12" height="12" fill="#2f81f7"/>
+<text x="568" y="72" class="name" text-anchor="start">Adapter</text>
+<text x="568" y="88" class="small muted" text-anchor="start">area under the curve 0.9961</text>
+<rect x="548" y="105" width="12" height="12" fill="#8c959f"/>
+<text x="568" y="116" class="name" text-anchor="start">Base model, untrained</text>
+<text x="568" y="132" class="small muted" text-anchor="start">area under the curve 0.9562</text>
+<rect x="548" y="149" width="12" height="12" fill="#d4a72c"/>
+<text x="568" y="160" class="name" text-anchor="start">Page length alone, no model</text>
+<text x="568" y="176" class="small muted" text-anchor="start">area under the curve 0.8094</text>
+<line class="line" stroke-dasharray="5 4" x1="548" y1="199" x2="560" y2="199"/>
+<text x="568" y="204" class="name" text-anchor="start">No visible text, no model</text>
+<text x="568" y="220" class="small muted" text-anchor="start">18.7% caught, 3.5% false alarms</text>
+<text x="548" y="286" class="small muted" text-anchor="start">5,877 benign and 3,000 phishing test pages</text>
+</svg>

@@ -1,0 +1,11 @@
+# Local environments, caches and build output.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+# What `setup data`, `build-records`, `train` and `evaluate` write into the example by default.
+data/
+runs/
